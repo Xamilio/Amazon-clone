@@ -1,6 +1,32 @@
 import type IProduct from "../../../entities/section/model/IProduct";
 import './ProductCard.css';
 
+function formatSales(count: number): string {
+    if (count >= 1_000_000) {
+        return `${Math.floor(count / 1_000_000)}M+`;
+    }
+    if (count >= 1_000) {
+        return `${Math.floor(count / 1_000)}K+`;
+    }
+    if (count >= 100) {
+        return `${Math.floor(count / 100) * 100}+`;
+    }
+    if (count >= 50) {
+        return "50+";
+    }
+    return `${count}`;
+}
+
+function formatRatingCount(count: number): string {
+    if (count >= 1_000_000) {
+        return `${(count / 1_000_000).toFixed(1)}M`;
+    }
+    if (count >= 1_000) {
+        return `${(count / 1_000).toFixed(1)}K`;
+    }
+    return `${count}`;
+}
+
 export default function ProductCard({product}:{product:IProduct}) {
     return <div className="product-card">
         <div className="product-card-banner">
@@ -47,8 +73,12 @@ export default function ProductCard({product}:{product:IProduct}) {
                 })}
             </span>
             <span className="rating-cnt">
-                ({product.ratingCnt >= 1000 ? `${(product.ratingCnt / 1000).toFixed(1)}K` : product.ratingCnt})
+                ({formatRatingCount(product.ratingCnt)})
             </span>
+        </div>
+
+        <div className="product-card-sales">
+            {product.salesCnt > 0 && `${formatSales(product.salesCnt)} bought in past month`}
         </div>
         
     </div>
