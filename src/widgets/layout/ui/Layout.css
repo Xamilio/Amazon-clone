@@ -1,0 +1,252 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #0f1111;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-top {
+  background: linear-gradient(90deg, #e45d00 0%, #f37000 50%, #df5800 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 20px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #ffffff;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  border-color: #ffffff;
+}
+
+.logo-text {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.logo-smile {
+  display: block;
+  width: 75%;
+  height: 6px;
+  margin: 2px auto 0;
+  border-bottom: 3px solid #ffffff;
+  border-radius: 50%;
+}
+
+.search {
+  flex: 1;
+  max-width: 780px;
+  height: 40px;
+  display: flex;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.search:focus-within {
+  box-shadow: 0 0 0 3px #ff9900;
+}
+
+.search-select {
+  background-color: #e6e6e6;
+  color: #555555;
+  border: none;
+  border-right: 1px solid #cdcdcd;
+  padding: 0 10px;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+
+.search-select:hover {
+  background-color: #dadada;
+  color: #111111;
+}
+
+.search input {
+  flex: 1;
+  padding: 0 12px;
+  font-size: 14px;
+  border: none;
+  outline: none;
+  color: #111111;
+}
+
+.search button {
+  background-color: #f3e5d0;
+  color: #111111;
+  border: none;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background-color: #e8d2b0;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #ffffff;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.nav-item:hover {
+  border-color: #ffffff;
+}
+
+.nav-small {
+  font-size: 11px;
+  line-height: 1.1;
+  opacity: 0.95;
+}
+
+.nav-bold {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.header-subnav {
+  background-color: #f59c24;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 20px;
+}
+
+.subnav-link {
+  color: #111111;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.subnav-all {
+  font-weight: 700;
+}
+
+.subnav-link:hover {
+  border-color: #111111;
+}
+
+.subnav-promo {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111111;
+}
+
+main {
+  flex: 1;
+  padding: 24px;
+}
+
+
+.footer-top {
+  background-color: #d99f6c;
+  color: #111111;
+  text-align: center;
+  padding: 15px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.footer-top:hover {
+  background-color: #cf925d;
+}
+
+.footer-bottom {
+  background-color: #e4b27c;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  color: #111111;
+  text-align: center;
+  padding: 26px 16px 30px;
+  font-size: 12px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #111111;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.privacy-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.privacy-badge {
+  background-color: #0066ff;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 8px;
+  line-height: 1.2;
+}
+
+.footer-copy {
+  color: #111111;
+  font-size: 12px;
+}

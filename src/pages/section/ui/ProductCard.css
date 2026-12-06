@@ -1,0 +1,117 @@
+.product-card {
+    border: 1px solid #e3e6e6;
+    border-radius: 8px;
+    width: 22vw;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding-bottom: 12px;
+}
+
+.product-card-banner {
+    padding: 10px 10px 4px;
+    min-height: 24px;
+    display: flex;
+    align-items: center;
+}
+
+.product-card-banner span {
+    background-color: #c45500;
+    border-radius: 4px;
+    color: #ffffff;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.product-card-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 8px 16px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-card-versions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 1vw 6px;
+    min-height: 20px;
+}
+
+.color-version {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.color-version:hover,
+.color-version.active {
+    outline: 1.5px solid #555;
+    outline-offset: 2px;
+}
+
+.product-card h3 {
+    font-size: 1.25vw;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 0 1vw;
+    margin: 6px 0 4px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    min-height: calc(1.25vw * 1.3 * 2);
+}
+
+.product-card p {
+    color: #565959;
+    font-size: 1.1vw;
+    font-weight: 400;
+    padding: 0 1vw;
+    margin: 0 0 6px;
+    min-height: 1.4em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-card-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 1vw 0;
+    font-size: 1.15vw;
+    margin-top: auto;
+}
+
+.product-card-rating .stars {
+    display: inline-flex;
+    align-items: center;
+}
+
+.product-card-rating .rating-cnt {
+    color: #007185;
+}
+
+.product-card-sales {
+    color: #565959;
+    font-size: 1.1vw;
+    padding: 4px 1vw 0;
+}
