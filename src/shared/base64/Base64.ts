@@ -1,0 +1,26 @@
+export default class Base64 {
+    static #textEncoder = new TextEncoder();
+    static #textDecoder = new TextDecoder();
+ 
+    // https://datatracker.ietf.org/doc/html/rfc4648#section-4
+    static encode (str:string):string {
+
+      return btoa(String.fromCharCode(...Base64.#textEncoder.encode(str)));
+    } 
+    static decode (str:string):string {
+
+       return Base64.#textDecoder.decode(Uint8Array.from(atob(str), c => c.charCodeAt(0)));
+
+    }
+    
+    // https://datatracker.ietf.org/doc/html/rfc4648#section-5
+    static encodeUrl (str:string):string {
+
+        return this.encode(str).replace(/\+/g, '-').replace(/\//g, '_');
+         
+    }
+    static decodeUrl (str:string):string {
+
+     return this.decode(str.replace(/\-/g, '+').replace(/\_/g, '/'));
+    }
+}

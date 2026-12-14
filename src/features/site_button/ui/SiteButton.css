@@ -1,0 +1,47 @@
+.site-button {
+    border-radius: 8px;
+    color: snow;
+    font-variant: small-caps;
+    padding: .25em .75em;
+}
+.site-button-primary {
+    background-color: #8b1793;
+    border: 1px solid #65116b;
+    cursor: pointer;
+}
+.site-button-primary:hover {
+    background-color: #b01dba;
+}
+.site-button-primary:active {
+    background-color: #db26e8;
+}
+
+.site-button-secondary {
+    background-color: #469317;
+    border: 1px solid #2f6b11;
+    cursor: pointer;
+}
+.site-button-secondary:hover {
+    background-color: #3cba1d;
+}
+.site-button-secondary:active {
+    background-color: #50e826;
+}
+
+.site-button-danger {
+    background-color: #932717;
+    border: 1px solid #6b1a11;
+    cursor: pointer;
+}
+.site-button-danger:hover {
+    background-color: #ba351d;
+}
+.site-button-danger:active {
+    background-color: #e83d26;
+}
+
+.site-button-disabled {
+    background-color: #3f3f3f;
+    border: 1px solid #757575;
+    cursor: default;
+}

@@ -1,13 +1,51 @@
 import { Link, Outlet } from "react-router-dom";
 import "./ui/Layout.css";
+import AppContext from "../../features/context/model/lib/AppContext";
+import { useContext, useEffect, useState } from "react";
+import type IToast from "../../features/toast/model/IToast";
 
-export default function Layout() {
-  return (
-    <>
+export default function Layout(
+  {toastQueue, setToastQueue}: 
+  {toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>>}
+) {
+
+  const {isBusy, user} = useContext(AppContext);
+  const [shownToast, setShownToast] = useState<IToast | undefined>();
+
+  useEffect(() => {
+    //console.log(toastQueue, shownToast);
+
+    if(toastQueue.length > 0){
+      if(!shownToast) {
+        let toast = toastQueue[0];
+        setShownToast(toast);
+        const timer = setTimeout(
+          () => {
+            setToastQueue((prev) => prev.filter(t => t.id != toast.id));
+            setShownToast(undefined);
+          },
+          (toast.interval ?? 3) * 1000
+        );
+        return () => clearTimeout(timer);
+      }
+    }
+
+  }, [toastQueue, shownToast]);
+
+  const onToastClick = () => {
+    if (!shownToast) return;
+    if (shownToast.onClick) {
+      shownToast.onClick();
+    }
+    setToastQueue((prev) => prev.filter(t => t.id != shownToast.id));
+    setShownToast(undefined);
+  };
+
+  return <>
       <header className="amazon-header">
         <div className="header-top">
           <Link to="/" className="logo">
-            <span className="logo-text">Commerce-241</span>
+            <span className="logo-text">Amazon</span>
             <span className="logo-smile"></span>
           </Link>
 
@@ -26,18 +64,42 @@ export default function Layout() {
           </div>
 
           <nav className="header-nav">
-            <Link className="nav-item" to="/">
-              <span className="nav-small">Main page</span>
-              <span className="nav-bold">Home</span>
+            <Link className="nav-link" to="/" title="Домашня сторінка">
+              <span className="nav-bold">
+                <span className="material-symbols-outlined">home</span>
+                Home
+              </span>
             </Link>
-            <Link className="nav-item" to="/about">
-              <span className="nav-small">Info</span>
-              <span className="nav-bold">About</span>
+
+            <Link className="nav-link" to="/about" title="Про нас">
+              <span className="nav-bold">
+                <span className="material-symbols-outlined">info</span>
+                About
+              </span>
             </Link>
-            <Link className="nav-item" to="/contact">
-              <span className="nav-small">Support</span>
-              <span className="nav-bold">Contact</span>
+
+            <Link className="nav-link" to="/contact" title="Контакти">
+              <span className="nav-bold">
+                <span className="material-symbols-outlined">support_agent</span>
+                Contact
+              </span>
             </Link>
+
+            {user ? (
+              <Link className="nav-link" to="/profile" title="Мій кабінет">
+                <span className="nav-bold">
+                  <img src={user.imageUrl} alt="User" className="nav-user-avatar" />
+                  {user.name}
+                </span>
+              </Link>
+            ) : (
+              <Link className="nav-link" to="/auth" title="Вхід до сайту">
+                <span className="nav-bold">
+                  <span className="material-symbols-outlined">account_circle</span>
+                  Sign In
+                </span>
+              </Link>
+            )}
           </nav>
         </div>
 
@@ -46,7 +108,7 @@ export default function Layout() {
           <Link to="/" className="subnav-link">Home</Link>
           <Link to="/about" className="subnav-link">About</Link>
           <Link to="/contact" className="subnav-link">Contact</Link>
-          <span className="subnav-promo">Cyber Monday Deals</span>
+          <Link to="/auth" className="subnav-link">Auth</Link>
         </div>
       </header>
 
@@ -54,7 +116,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-     <footer>
+      <footer>
         <div
           className="footer-top"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -76,10 +138,24 @@ export default function Layout() {
           </div>
 
           <div className="footer-copy">
-            Розробка комерційних додатків, &copy; ITSTEP, KNP-241, 2026
+            Розробка комерційних додатків, 
+            &copy; ITSTEP, KNP-241, 2026
+            --{toastQueue.length}-- ~~{shownToast?.message}~~
           </div>
         </div>
       </footer>
+
+      {isBusy && <div className="busy-wrapper">
+        <div className="busy-content">Loading...</div>
+      </div>}
+
+       {shownToast && <div className="toaster-container">
+        <div 
+          onClick={onToastClick}
+          className={"toast-view toast-view-" + (shownToast.isUrgent ? "urgent" : "normal")}
+        >
+          {shownToast.message}
+        </div>
+    </div>}
     </>
-  );
 }
