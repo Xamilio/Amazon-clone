@@ -1,7 +1,8 @@
 import type ICategory from "../ICategory";
 
 export default class CategoryApi {
-    static #cache: ICategory[] | null;
+    static #cache: ICategory[] | null = null;
+
 
     static getAll(): Promise<ICategory[]>{
       return new Promise<ICategory[]>((resolve, reject) => {

@@ -1,34 +1,58 @@
 .page-container {
     display: flex;
     flex-direction: row;
-    gap: 15px;
+    gap: 18px;
 }
+
 .left-block-container {
     flex: 1;
     min-height: 100vh;
-    background-color: antiquewhite;
+    background-color: #f2e9dc;
+    border: 1px solid #dfd1be;
+    border-radius: 10px;
+    padding: 20px 18px;
+    color: #261d18;
+    box-sizing: border-box;
 }
+
+.left-block-container h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #261d18;
+}
+
+.left-block-container h3 {
+    font-size: 15px;
+    font-weight: 400;
+    color: #5c4b40;
+    line-height: 1.4;
+}
+
 .right-block-container {
     flex: 3;
 }
+
 .products-container {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     gap: 1vw;
 }
+
 .other-sections-wrapper {
     position: relative;
     width: 73vw;
-    margin: 15px 0;
+    margin: 0 0 18px;
     display: flex;
     align-items: center;
 }
+
 .other-sections-scroller {
     width: 100%;
     overflow-x: auto;
     scroll-behavior: smooth;
 }
+
 .other-sections {
     display: flex;
     flex-direction: row;
@@ -37,8 +61,12 @@
     width: auto;
     padding-bottom: 5px;
 }
+
 .other-section {
-    border: 1px solid lightgray;
+    background-color: #ffffff;
+    border: 1px solid #dfd1be;
+    border-radius: 8px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     width: 9vw;
@@ -48,23 +76,27 @@
 }
 
 .other-section:hover {
-    border-color: #007185;
-    background-color: #f7fafa;
-    box-shadow: 0 2px 6px rgba(15, 17, 17, 0.15);
+    border-color: #d48c46;
+    background-color: #fdfaf5;
+    box-shadow: 0 3px 8px rgba(59, 42, 34, 0.12);
 }
 
 .other-section:hover p {
-    color: #c45500;
+    color: #b86c25;
 }
+
 .other-section img {
     width: 100%;
 }
+
 .other-section p {
-    color: #444;
+    color: #3a2a21;
     font-size: 1vw;
+    font-weight: 500;
     padding: 0;
-    margin: 3px 4px;
+    margin: 5px 6px;
 }
+
 .scroll-btn {
     position: absolute;
     top: 50%;
@@ -72,26 +104,29 @@
     z-index: 2;
     width: 30px;
     height: 38px;
-    background-color: rgba(255, 255, 255, 0.65);
-    border: 1px solid rgba(213, 217, 217, 0.8);
+    background-color: rgba(253, 250, 245, 0.85);
+    border: 1px solid #d1bfa7;
     border-radius: 6px;
-    box-shadow: 0 2px 5px rgba(15, 17, 17, 0.12);
+    box-shadow: 0 2px 6px rgba(59, 42, 34, 0.14);
     font-size: 22px;
     line-height: 1;
-    color: #0f1111;
+    color: #261d18;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .scroll-btn:hover {
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: #f3e7d6;
+    border-color: #c2a98b;
 }
 
 .scroll-btn-left {
     left: 4px;
 }
+
 .scroll-btn-right {
     right: 4px;
 }

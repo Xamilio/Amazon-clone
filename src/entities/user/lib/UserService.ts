@@ -12,29 +12,16 @@ export default class UserService {
     }
 
     static loadLocal(): IUser | undefined {
-        let saved = window.localStorage.getItem(UserService.#userKey);
-        if (saved == null) return undefined;
-
-        let user: IUser = JSON.parse(Base64.decode(saved));
-
-        if (!user.token || !user.token.exp) {
-            UserService.deleteLocal();
-            return undefined;
-        }
-
-        let expNum = Number(user.token.exp);
-        let expTime = isNaN(expNum)
-            ? Date.parse(user.token.exp)
-            : (expNum < 1e12 ? expNum * 1000 : expNum);
-        if (isNaN(expTime) || expTime - Date.now() <= 60_000) {
-            UserService.deleteLocal();
-            return undefined;
-        }
-
-        return user;
+        let user = window.localStorage.getItem(
+            UserService.#userKey
+        );
+        if (user == null) return undefined;
+        return JSON.parse(Base64.decode(user));
     }
 
     static deleteLocal(): void {
-        window.localStorage.removeItem(UserService.#userKey);
+        window.localStorage.removeItem(
+            UserService.#userKey
+        );
     }
 }

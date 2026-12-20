@@ -1,6 +1,6 @@
 .product-card {
-    border: 1px solid #e3e6e6;
-    border-radius: 8px;
+    border: 1px solid #dfd1be;
+    border-radius: 10px;
     width: 22vw;
     background-color: #ffffff;
     display: flex;
@@ -8,6 +8,12 @@
     overflow: hidden;
     box-sizing: border-box;
     padding-bottom: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    border-color: #d48c46;
+    box-shadow: 0 4px 12px rgba(59, 42, 34, 0.1);
 }
 
 .product-card-banner {
@@ -18,9 +24,9 @@
 }
 
 .product-card-banner span {
-    background-color: #c45500;
+    background-color: #b86c25;
     border-radius: 4px;
-    color: #ffffff;
+    color: #fdfaf5;
     padding: 3px 8px;
     font-size: 12px;
     font-weight: 600;
@@ -47,22 +53,35 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
     padding: 4px 1vw 6px;
-    min-height: 20px;
+    min-height: 22px;
+    color: #261d18;
+}
+
+.product-card-versions i {
+    color: #6e5d52;
+    font-size: 12px;
+}
+
+.product-card-colors {
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .color-version {
     width: 15px;
     height: 15px;
     border-radius: 50%;
-    border: 1px solid #ccc;
+    border: 1px solid #cbbba6;
     cursor: pointer;
 }
 
 .color-version:hover,
 .color-version.active {
-    outline: 1.5px solid #555;
+    outline: 1.5px solid #4d372d;
     outline-offset: 2px;
 }
 
@@ -70,6 +89,7 @@
     font-size: 1.25vw;
     font-weight: 600;
     line-height: 1.3;
+    color: #261d18;
     padding: 0 1vw;
     margin: 6px 0 4px;
     overflow: hidden;
@@ -81,7 +101,7 @@
 }
 
 .product-card p {
-    color: #565959;
+    color: #6e5d52;
     font-size: 1.1vw;
     font-weight: 400;
     padding: 0 1vw;
@@ -96,8 +116,9 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    padding: 2px 1vw 0;
+    padding: 4px 1vw 8px;
     font-size: 1.15vw;
+    color: #3a2a21;
     margin-top: auto;
 }
 
@@ -107,12 +128,17 @@
 }
 
 .product-card-rating .rating-cnt {
-    color: #007185;
+    color: #8c5a32;
 }
 
 .product-card-sales {
-    color: #565959;
+    color: #6e5d52;
     font-size: 1.1vw;
     padding: 4px 1vw 0;
-    min-height: 1.3em;
+}
+
+.product-card-button {
+    margin: 0 1vw 4px;
+    width: calc(100% - 2vw);
+    box-sizing: border-box;
 }

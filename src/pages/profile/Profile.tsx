@@ -3,10 +3,14 @@ import { useNavigate } from "react-router-dom";
 import AppContext from "../../features/context/model/lib/AppContext";
 import "./ui/Profile.css";
 import UserService from "../../entities/user/lib/UserService";
+import CartService from "../../entities/cart/lib/CartService";
+
 
 export default function Profile() {
     const { user, setUser } = useContext(AppContext);
     const navigate = useNavigate();
+    const { setActiveCart } = useContext(AppContext);
+
 
     useEffect(() => {
         if (!user) {
@@ -15,9 +19,11 @@ export default function Profile() {
     }, [user, navigate]);
 
     const onExitClick = () => {
-        if (confirm("Підтверджуєте вихід?")) {
+        if (confirm("Підтверджуєте вихід та видалення кошику?")) {
             UserService.deleteLocal();
             setUser(undefined);
+            CartService.deleteLocal();
+            setActiveCart(CartService.emptyCart);
         }
     };
 
@@ -68,3 +74,4 @@ export default function Profile() {
         </div>
     );
 }
+

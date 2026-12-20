@@ -1,6 +1,6 @@
 .profile-page-container {
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    border: 1px solid #dfd1be;
+    border-radius: 10px;
     margin: 2em auto;
     padding: 2em;
     max-width: 460px;
@@ -8,14 +8,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #fff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    background-color: #ffffff;
+    box-shadow: 0 4px 14px rgba(59, 42, 34, 0.08);
 }
 
 .profile-page-container h1 {
     margin: 0 0 1em 0;
     font-size: 1.75rem;
-    color: #222;
+    color: #261d18;
 }
 
 .profile-avatar {
@@ -23,16 +23,16 @@
     height: 130px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #f08804;
+    border: 3px solid #e3a059;
     margin-bottom: 1em;
-    background-color: #f9f9f9;
+    background-color: #faf7f2;
 }
 
 .profile-name {
     margin: 0 0 1.25em 0;
     font-size: 1.35rem;
     font-weight: 600;
-    color: #111;
+    color: #261d18;
 }
 
 .profile-info {
@@ -42,7 +42,7 @@
     gap: 0.75em;
     margin-bottom: 1.75em;
     padding-top: 1em;
-    border-top: 1px solid #eee;
+    border-top: 1px solid #ede2d3;
 }
 
 .profile-info-row {
@@ -54,12 +54,12 @@
 }
 
 .profile-info-label {
-    color: #666;
+    color: #6e5d52;
     font-weight: 500;
 }
 
 .profile-info-value {
-    color: #222;
+    color: #261d18;
     font-weight: 500;
     text-align: right;
 }
@@ -67,20 +67,20 @@
 .profile-exit-button {
     width: 100%;
     border-radius: 8px;
-    color: snow;
-    font-variant: small-caps;
-    font-size: 1.05rem;
-    padding: 0.5em 1em;
-    background-color: #8b1793;
-    border: 1px solid #65116b;
+    color: #fdfaf5;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.6em 1em;
+    background-color: #4d372d;
+    border: 1px solid #3b2a22;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
 .profile-exit-button:hover {
-    background-color: #b01dba;
+    background-color: #5e4438;
 }
 
 .profile-exit-button:active {
-    background-color: #db26e8;
+    background-color: #3b2a22;
 }

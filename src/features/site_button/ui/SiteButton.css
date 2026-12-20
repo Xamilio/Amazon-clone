@@ -1,47 +1,54 @@
 .site-button {
-    border-radius: 8px;
-    color: snow;
-    font-variant: small-caps;
-    padding: .25em .75em;
+    border-radius: 6px;
+    color: #fdfaf5;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 0.45em 1em;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
+
 .site-button-primary {
-    background-color: #8b1793;
-    border: 1px solid #65116b;
+    background-color: #e8b374;
+    border: 1px solid #d49b57;
+    color: #261d18;
     cursor: pointer;
 }
 .site-button-primary:hover {
-    background-color: #b01dba;
+    background-color: #dfa158;
 }
 .site-button-primary:active {
-    background-color: #db26e8;
+    background-color: #d18e42;
 }
 
 .site-button-secondary {
-    background-color: #469317;
-    border: 1px solid #2f6b11;
+    background-color: #6c7d5e;
+    border: 1px solid #58684c;
+    color: #fdfaf5;
     cursor: pointer;
 }
 .site-button-secondary:hover {
-    background-color: #3cba1d;
+    background-color: #5e6f51;
 }
 .site-button-secondary:active {
-    background-color: #50e826;
+    background-color: #4f5e43;
 }
 
 .site-button-danger {
-    background-color: #932717;
-    border: 1px solid #6b1a11;
+    background-color: #4d372d;
+    border: 1px solid #3b2a22;
+    color: #fdfaf5;
     cursor: pointer;
 }
 .site-button-danger:hover {
-    background-color: #ba351d;
+    background-color: #5e4438;
 }
 .site-button-danger:active {
-    background-color: #e83d26;
+    background-color: #3b2a22;
 }
 
 .site-button-disabled {
-    background-color: #3f3f3f;
-    border: 1px solid #757575;
+    background-color: #dcd4c8;
+    border: 1px solid #c7bdb0;
+    color: #7a6f64;
     cursor: default;
 }

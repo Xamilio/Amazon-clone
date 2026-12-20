@@ -9,28 +9,26 @@ export default function Layout(
   {toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>>}
 ) {
 
-  const {isBusy, user} = useContext(AppContext);
+  const {isBusy, user, activeCart} = useContext(AppContext);
   const [shownToast, setShownToast] = useState<IToast | undefined>();
 
+  
   useEffect(() => {
-    //console.log(toastQueue, shownToast);
-
-    if(toastQueue.length > 0){
-      if(!shownToast) {
+    if (toastQueue.length > 0) {
+      if (!shownToast) {
         let toast = toastQueue[0];
         setShownToast(toast);
-        const timer = setTimeout(
+        setTimeout(
           () => {
             setToastQueue((prev) => prev.filter(t => t.id != toast.id));
             setShownToast(undefined);
           },
-          (toast.interval ?? 3) * 1000
+          (toast.interval ?? 2) * 1000
         );
-        return () => clearTimeout(timer);
       }
     }
+  }, [toastQueue]);
 
-  }, [toastQueue, shownToast]);
 
   const onToastClick = () => {
     if (!shownToast) return;
@@ -100,6 +98,22 @@ export default function Layout(
                 </span>
               </Link>
             )}
+
+            <Link
+              className="nav-link nav-cart"
+              to="/cart"
+              title={
+                !activeCart || activeCart.items.length == 0
+                  ? "Ваш кошик порожній"
+                  : `У кошику ${activeCart.items.length} позицій на ${activeCart.price} грн`
+              }
+            >
+              <span className="nav-cart-icon">
+                <span className="material-symbols-outlined">shopping_cart</span>
+                <span className="nav-cart-count">{activeCart?.items.length ?? 0}</span>
+              </span>
+              <span className="nav-bold">Cart</span>
+            </Link>
           </nav>
         </div>
 
@@ -140,7 +154,7 @@ export default function Layout(
           <div className="footer-copy">
             Розробка комерційних додатків, 
             &copy; ITSTEP, KNP-241, 2026
-            --{toastQueue.length}-- ~~{shownToast?.message}~~
+            --{toastQueue.length}--
           </div>
         </div>
       </footer>
